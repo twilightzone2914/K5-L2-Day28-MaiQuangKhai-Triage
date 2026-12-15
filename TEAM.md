@@ -1,14 +1,14 @@
 # Thành viên và phân công · Day 28
 
-- **Tên nhóm:** `<Tên nhóm>`
-- **Mã nhóm dùng cho evalkit và giao diện:** `<MA_NHOM>` *(2–24 ký tự in hoa không dấu, số, `-` hoặc `_`; giữ nguyên đến lúc nộp)*
+- **Tên nhóm:** `MaiQuangKhai`
+- **Mã nhóm dùng cho evalkit và giao diện:** `N04` *(2–24 ký tự in hoa không dấu, số, `-` hoặc `_`; giữ nguyên đến lúc nộp)*
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| Mai Quang Khải | `<MSSV>` | P1 · Trưởng đánh giá | Dẫn T2–T3 (10–45′): chạy `evalkit`, chốt giao thức đo (IoU, cách khớp, cách đếm IDSW/Frag), hoàn thiện `ket-qua/metrics_repro.md` và `ket-qua/slices.md` (đủ tử số/mẫu số); hỗ trợ đối chiếu nhanh số liệu v1/v2 khi cần; phân loại 8 episode và phản biện chéo ≥ 5 episode ở T4; viết báo cáo cá nhân & exit ticket |
-| Nguyễn Gia Huy | `<MSSV>` | P2 · Trưởng phân loại | Dẫn T4 (45–90′): xuất `ket-qua/sample40.json`, điều phối phân loại 40 episode, hợp nhất `ket-qua/triage.json`, rà xung đột và kiểm đủ 40/40 bằng chứng có số, gửi mốc phút 90; phân loại 12 episode và phản biện chéo ≥ 5 episode ở T4; viết báo cáo cá nhân & exit ticket |
-| Đoàn Quang Minh | `<MSSV>` | P3 · Trưởng sửa nhãn kiêm P5 · Điều phối | Dẫn T1, T5 (90–110′) và điều phối cả buổi: hoàn thiện `TEAM.md`, chạy `check_setup.py`, giữ mốc giờ, kiểm quy định bảo mật dữ liệu VinFast và danh sách file stage; tổng hợp căn cứ LiDAR lập và kiểm tra thứ tự thao tác `ket-qua/fixes.csv` (≤ 30 dòng), tạo/push tag `fixes-d28` (110′) và `nop-d28` (135′); phân loại 10 episode và phản biện chéo ≥ 5 episode ở T4; viết báo cáo cá nhân & exit ticket |
-| Nguyễn Quốc Khánh | `<MSSV>` | P4 · Trưởng báo cáo | Dẫn T6 (110–135′): tính recall có trọng số theo class, biên tập `report/team/group_report.md`, `ket-qua/decision.md` và `ket-qua/present.pdf` (5 slide), chịu trách nhiệm chốt quyết định Release / Hold / Rework và điều phối phần trình bày; phân loại 10 episode và phản biện chéo ≥ 5 episode ở T4; viết báo cáo cá nhân & exit ticket |
+| Mai Quang Khải | `2A202603204` | P1 · Trưởng đánh giá | Dẫn T2–T3 (10–45′): chạy `evalkit`, chốt giao thức đo (IoU, cách khớp, cách đếm IDSW/Frag), hoàn thiện `ket-qua/metrics_repro.md` và `ket-qua/slices.md` (đủ tử số/mẫu số); hỗ trợ đối chiếu nhanh số liệu v1/v2 khi cần; phân loại 8 episode và phản biện chéo ≥ 5 episode ở T4; viết báo cáo cá nhân & exit ticket |
+| Nguyễn Gia Huy | `2A202603215` | P2 · Trưởng phân loại | Dẫn T4 (45–90′): xuất `ket-qua/sample40.json`, điều phối phân loại 40 episode, hợp nhất `ket-qua/triage.json`, rà xung đột và kiểm đủ 40/40 bằng chứng có số, gửi mốc phút 90; phân loại 12 episode và phản biện chéo ≥ 5 episode ở T4; viết báo cáo cá nhân & exit ticket |
+| Đoàn Quang Minh | `2A202603228` | P3 · Trưởng sửa nhãn kiêm P5 · Điều phối | Dẫn T1, T5 (90–110′) và điều phối cả buổi: hoàn thiện `TEAM.md`, chạy `check_setup.py`, giữ mốc giờ, kiểm quy định bảo mật dữ liệu VinFast và danh sách file stage; tổng hợp căn cứ LiDAR lập và kiểm tra thứ tự thao tác `ket-qua/fixes.csv` (≤ 30 dòng), tạo/push tag `fixes-d28` (110′) và `nop-d28` (135′); phân loại 10 episode và phản biện chéo ≥ 5 episode ở T4; viết báo cáo cá nhân & exit ticket |
+| Nguyễn Quốc Khánh | `2A202603238` | P4 · Trưởng báo cáo | Dẫn T6 (110–135′): tính recall có trọng số theo class, biên tập `report/team/group_report.md`, `ket-qua/decision.md` và `ket-qua/present.pdf` (5 slide), chịu trách nhiệm chốt quyết định Release / Hold / Rework và điều phối phần trình bày; phân loại 10 episode và phản biện chéo ≥ 5 episode ở T4; viết báo cáo cá nhân & exit ticket |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
