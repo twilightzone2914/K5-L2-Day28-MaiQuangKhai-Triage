@@ -1,6 +1,6 @@
 # Tái lập số liệu — Nhóm MaiQuangKhai (N04)
 
-Lệnh đã chạy (dán nguyên văn):
+Lệnh đã chạy:
 
 ```
 python -m evalkit --metrics all --v1
@@ -11,22 +11,22 @@ python -m evalkit --metrics all
 
 | Chỉ số | Bản | Đội mô hình công bố | Nhóm đo | Chênh lệch | Tử số / mẫu số | Giải thích chênh lệch |
 | --- | --- | --- | --- | --- | --- | --- |
-| Recall | v1 | 83,4% | 83,4% | 0,0 điểm | 5683 / 6816 | Khớp công bố khi dùng đúng giao thức của đội mô hình |
-| Recall | v2 | 79,8% | 79,8% | 0,0 điểm | 5438 / 6816 | Khớp công bố |
-| Precision | v1 | 96,8% | 96,8% | 0,0 điểm | 5683 / 5869 | Khớp công bố |
-| Precision | v2 | 95,9% | 95,9% | 0,0 điểm | 5438 / 5673 | Khớp công bố |
-| IDSW | v1 | 49 | 49 | 0 | 49 sự kiện | Khớp công bố. Cách đếm mặc định của `evalkit` (xem bên dưới) |
-| IDSW | v2 | 94 | 94 | 0 | 94 sự kiện | Khớp công bố |
-| Frag | v1 | 207 | 207 | 0 | 207 sự kiện | Khớp công bố |
-| Frag | v2 | 225 | 225 | 0 | 225 sự kiện | Khớp công bố |
+| Recall | v1 | 83,4% | 83,4% | 0 | 5683 / 6816 | khớp |
+| Recall | v2 | 79,8% | 79,8% | 0 | 5438 / 6816 | khớp |
+| Precision | v1 | 96,8% | 96,8% | 0 | 5683 / 5869 | khớp |
+| Precision | v2 | 95,9% | 95,9% | 0 | 5438 / 5673 | khớp |
+| IDSW | v1 | 49 | 49 | 0 | 49 lần | khớp, đếm theo cách mặc định của evalkit |
+| IDSW | v2 | 94 | 94 | 0 | 94 lần | khớp |
+| Frag | v1 | 207 | 207 | 0 | 207 lần | khớp |
+| Frag | v2 | 225 | 225 | 0 | 225 lần | khớp |
 
-Recall = TP / số hộp nhãn. Precision = TP / số hộp dự đoán. IDSW và Frag là số đếm sự kiện, ghi số đếm và cách đếm vào cột bằng chứng.
+Recall = TP / số hộp nhãn, precision = TP / số hộp dự đoán.
 
-Cách đếm (theo `evalkit/core.py`, hàm `count_seq`):
-- **IDSW:** trên mỗi track nhãn, đếm một lần khi ID dự đoán khớp ở frame này khác ID dự đoán ở lần khớp gần nhất trước đó. Mặc định không yêu cầu hai lần khớp ở frame liền kề (tùy chọn `--consecutive-idsw` mới yêu cầu).
-- **Frag:** trên mỗi track nhãn, (số đoạn frame liên tiếp được khớp) − 1.
+Cách đếm IDSW và Frag (mình đọc trong hàm `count_seq` ở `evalkit/core.py`):
+- IDSW: với mỗi track nhãn, cứ lần khớp nào có pred id khác pred id của lần khớp trước đó thì cộng 1. Mặc định không cần hai lần khớp ở hai frame liền nhau.
+- Frag: với mỗi track nhãn, lấy số đoạn frame được khớp liên tục trừ 1.
 
-Nhận xét: tái lập khớp hoàn toàn thẻ báo cáo, nên chênh lệch recall và IDSW giữa v1 và v2 là thật theo giao thức này, không do cách đo. Recall gộp giảm 245 hộp khớp (5683 → 5438), IDSW tăng 45 (49 → 94), Frag tăng 18 (207 → 225).
+Số nhóm đo ra khớp hết với thẻ báo cáo, nên phần giảm của v2 là có thật chứ không phải do cách đo. So với v1, v2 khớp ít hơn 245 hộp (5683 xuống 5438), IDSW tăng thêm 45 (49 lên 94), Frag tăng thêm 18 (207 lên 225).
 
 ## Theo sequence (v1)
 
@@ -50,17 +50,19 @@ Nhận xét: tái lập khớp hoàn toàn thẻ báo cáo, nên chênh lệch r
 | sequence_05 | 1498 | 1286 | 1261 | 84,2% (1261/1498) | 98,1% (1261/1286) | 16 | 43 |
 | Gộp | 6816 | 5673 | 5438 | 79,8% (5438/6816) | 95,9% (5438/5673) | 94 | 225 |
 
+Sequence 02 có IDSW từ 0 lên 11, còn sequence 03 thì precision thấp ở cả hai bản (khoảng 85–86%), thấp hơn hẳn mấy sequence khác.
+
 ## Giao thức đã kiểm
 
-- Ngưỡng IoU: BEV IoU ≥ 0,3 (mặc định của `evalkit`, đúng giao thức đội mô hình).
-- Cách khớp: tham lam, cặp IoU cao nhất trước.
-- Có xét class không: Không.
-- Cách gộp sequence: cộng tử số và mẫu số của 5 sequence rồi mới chia, không lấy trung bình các tỉ lệ theo sequence.
-- Nếu có số không khớp công bố: không có số nào lệch, nên không cần đổi `--iou` hay `--consecutive-idsw` để giải thích.
+- Ngưỡng IoU: BEV IoU ≥ 0,3, đúng như đội mô hình dùng (cũng là mặc định của evalkit).
+- Cách khớp: tham lam, cặp có IoU cao nhất được nhận trước.
+- Có xét class không: không.
+- Cách gộp sequence: cộng tử số và mẫu số của 5 sequence rồi mới chia.
+- Nếu có số không khớp công bố: không có số nào lệch. Mình vẫn thử đổi `--iou` và `--consecutive-idsw` để xem kết luận có đổi không (bảng dưới).
 
-## Độ nhạy với giao thức (gộp 5 sequence)
+## Thử đổi giao thức
 
-Lệnh đã chạy thêm: `python -m evalkit --metrics all [--v1] --iou 0.5` và `python -m evalkit --metrics all [--v1] --consecutive-idsw`.
+Chạy thêm `--iou 0.5` và `--consecutive-idsw` cho cả v1 và v2, số gộp 5 sequence:
 
 | Phép thử | Bản | Recall | Precision | IDSW | Frag |
 | --- | --- | --- | --- | --- | --- |
@@ -68,7 +70,9 @@ Lệnh đã chạy thêm: `python -m evalkit --metrics all [--v1] --iou 0.5` và
 | Mặc định (IoU 0,3) | v2 | 79,8% (5438/6816) | 95,9% (5438/5673) | 94 | 225 |
 | `--iou 0.5` | v1 | 82,1% (5598/6816) | 95,4% (5598/5869) | 48 | 221 |
 | `--iou 0.5` | v2 | 78,6% (5359/6816) | 94,5% (5359/5673) | 92 | 233 |
-| `--consecutive-idsw` | v1 | 83,4% | 96,8% | 27 | 207 |
-| `--consecutive-idsw` | v2 | 79,8% | 95,9% | 51 | 225 |
+| `--consecutive-idsw` | v1 | 83,4% (5683/6816) | 96,8% (5683/5869) | 27 | 207 |
+| `--consecutive-idsw` | v2 | 79,8% (5438/6816) | 95,9% (5438/5673) | 51 | 225 |
 
-Kết luận: đổi IoU sang 0,5 làm recall và precision giảm 1,2–1,4 điểm, Frag tăng (v1 207 → 221, v2 225 → 233), nhưng v2 vẫn kém v1 (recall giảm 3,5 điểm, IDSW 48 → 92). Chỉ tính IDSW khi hai lần khớp ở frame liền kề thì số IDSW giảm (v1 49 → 27, v2 94 → 51) nhưng v2 vẫn gần gấp đôi v1. Vậy kết luận "v2 tệ hơn v1" không phụ thuộc vào lựa chọn giao thức. Gần một nửa số IDSW xảy ra sau ít nhất 1 frame track không được khớp (v1: 22/49, v2: 43/94), nên IDSW và Frag cần đọc cùng nhau.
+Với IoU 0,5 thì recall và precision đều giảm khoảng 1,2–1,4 điểm, Frag tăng lên, nhưng v2 vẫn thua v1 khoảng 3,5 điểm recall và IDSW vẫn gần gấp đôi (48 và 92). Nếu chỉ đếm IDSW khi hai lần khớp nằm ở hai frame liền nhau thì IDSW giảm còn 27 (v1) và 51 (v2), v2 vẫn gần gấp đôi. Nên dù đổi cách đo thì v2 vẫn tệ hơn v1.
+
+Có một điểm mình để ý: gần một nửa số IDSW xảy ra sau khi track bị mất khớp ít nhất 1 frame (v1 là 22/49, v2 là 43/94), nên khi xem IDSW cũng nên xem Frag cùng lúc.
