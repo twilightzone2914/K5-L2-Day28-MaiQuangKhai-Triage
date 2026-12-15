@@ -24,7 +24,7 @@ Mình dùng `load_seq` và `match_all` trong evalkit để lấy kết quả kh�
 | Class 2 | cls = 2 | 91,0% (202/222) | 91,0% (202/222) | không đổi |
 | Class 3 | cls = 3 | 80,6% (125/155) | 80,6% (125/155) | không đổi |
 | Class 4 | cls = 4 | 83,9% (1107/1320) | 82,8% (1093/1320) | |
-| Class 5 | cls = 5 | 84,5% (441/522) | 44,3% (231/522) | mất 210 hộp, gần hết phần giảm |
+| Class 5 | cls = 5 (người đi bộ, trung vị 0,8 x 0,8 x 1,7 m) | 84,5% (441/522) | 44,3% (231/522) | mất 210 hộp, gần hết phần giảm |
 | < 8 điểm | n_points < 8 (src=label) | 8,2% (73/888) | 8,0% (71/888) | thấp ở cả 2 bản |
 | 0 điểm | n_points = 0 | 7,1% (46/649) | 6,9% (45/649) | |
 | 8–29 điểm | | 92,8% (1637/1764) | 89,3% (1576/1764) | |
@@ -42,7 +42,7 @@ Thấy class 5 giảm mạnh nên mình tách thêm:
 
 | Lát | Recall v1 (a/b) | Recall v2 (a/b) | Nhận xét |
 | --- | --- | --- | --- |
-| Class 5, dưới 20 m | 91,7% (121/132) | 26,5% (35/132) | xe gần mà v2 gần như không bắt được |
+| Class 5, dưới 20 m | 91,7% (121/132) | 26,5% (35/132) | người đi bộ ở gần mà v2 gần như không bắt được |
 | Class 5, từ 20 m | 82,1% (320/390) | 50,3% (196/390) | |
 | Class 1, dưới 20 m | 90,0% (1096/1218) | 89,0% (1084/1218) | để so sánh |
 | Class 4, dưới 20 m | 88,5% (254/287) | 86,4% (248/287) | để so sánh |
@@ -70,7 +70,7 @@ Ba đoạn đầu cả v1 lẫn v2 đều sót nhiều và có rất nhiều h�
 
 ## Lát nào suy giảm nhiều nhất từ v1 sang v2?
 
-Class 5, từ 84,5% (441/522) xuống 44,3% (231/522). Riêng class 5 mất 210 trong 245 hộp v2 bị mất. Nếu bỏ class 5 ra thì recall chỉ giảm từ 83,3% (5242/6294) xuống 82,7% (5207/6294). Class 5 giảm ở cả 5 sequence và nặng nhất ở xe gần dưới 20 m. Các lát 10–30 m và 30–99 điểm giảm theo chủ yếu vì có nhiều hộp class 5. Nếu class 5 là xe lớn thì kết quả này ngược với câu "v2 ổn định hơn ở xe lớn" trong báo cáo của đội mô hình.
+Class 5, từ 84,5% (441/522) xuống 44,3% (231/522). Riêng class 5 mất 210 trong 245 hộp v2 bị mất. Nếu bỏ class 5 ra thì recall chỉ giảm từ 83,3% (5242/6294) xuống 82,7% (5207/6294). Class 5 giảm ở cả 5 sequence và nặng nhất ở khoảng cách dưới 20 m. Các lát 10–30 m và 30–99 điểm giảm theo chủ yếu vì có nhiều hộp class 5. Mình xem trung vị kích thước nhãn theo class thì class 5 là 0,8 x 0,8 x 1,7 m (người đi bộ), class 3 là 12 x 2,9 x 3,2 m (xe lớn), class 1 là 4,4 x 1,8 x 1,55 m (xe con). Vậy phần giảm lớn nhất của v2 là ở người đi bộ chứ không phải xe lớn. Còn với xe lớn class 3 thì recall không đổi (125/155 ở cả 2 bản), nhưng khi phân loại episode ở T4 mình thấy v2 đoán chiều dài class 3 ngắn hơn nhãn khoảng 38% (ví dụ nhãn 7,00 m, v1 6,96 m, v2 4,31 m), nên câu "v2 ổn định hơn ở xe lớn" trong báo cáo của đội mô hình là chưa đúng.
 
 ## Lát nào có recall thấp ở cả hai bản (khả năng không phải do mô hình)?
 
